@@ -4,39 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Buongiorno</title>
-<meta name="claude:search" content="Una pagina ironica a forma di confezione di medicinale finto, il Tiratisù, per chi è a letto malato. Si apre col buongiorno e una domanda su come stai, poi si apre la scatola, esce il foglio illustrativo con posologia e controindicazioni scherzose, e in fondo un breve questionario a cui rispondere. Somiglia a un bugiardino da farmacia.">
+<title>Per Orsetto</title>
+<meta name="claude:search" content="Una scatola di medicinale finto, il Tiratisù, con un post-it scritto a mano sopra, per chi è a letto malato. Si crocetta come si sta, si apre la scatola e il foglio illustrativo diventa la pagina, con posologia scherzosa e un modulo da compilare a penna. Somiglia a un bugiardino da farmacia con biglietto attaccato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: asciutta, ironica, zero miele: parla come un bugiardino che sa di essere ridicolo.
-   IDEA: una scatola di medicinale finto, il Tiratisù, con il suo foglio illustrativo.
-   PICTURE: la confezione al centro; al tocco si apre il coperchio ed esce il foglio piegato.
-   COLOUR and TYPE: verde farmacia pieno come fondo, carta bianca, giallo da farmaco generico; Archivo largo e stretto.
-   LAYOUT: una colonna centrata come un foglietto vero; la scatola fa da primo schermo. */
+/* VOICE: lui che prende in giro lei, a penna, senza miele.
+   IDEA: una scatola di medicinale finto con un post-it attaccato sopra e il bugiardino dentro.
+   PICTURE: la scatola 3D con il post-it storto; il bugiardino diventa la pagina e il modulo si compila a penna.
+   COLOUR and TYPE: verde farmacia, carta bianca, giallo post-it, inchiostro blu biro; Archivo stampato, Nanum Pen a mano.
+   LAYOUT: una colonna come un foglietto; il primo schermo è solo la scatola con il biglietto. */
 :root{color-scheme:light dark;
   --bg:light-dark(#0e6b4f,#0a3d2e);--bg2:light-dark(#0b5a42,#082f24);
-  --paper:light-dark(#fbfbf7,#eceae2);--ink:#1a2229;--soft:#56606a;
-  --green:#0e8a5f;--yellow:#f3c623;--line:#d9d8d0}
+  --paper:light-dark(#fbfbf7,#eceae2);--ink:#1a2229;--soft:#56606a;--pen:#1d3aa8;
+  --green:#0e8a5f;--yellow:#f3c623;--postit:#fbec7e;--line:#d9d8d0}
 :root[data-theme=light]{color-scheme:light;--bg:#0e6b4f;--bg2:#0b5a42;--paper:#fbfbf7}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0a3d2e;--bg2:#082f24;--paper:#eceae2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;
-  background-image:radial-gradient(120% 70% at 50% 0%,transparent 40%,var(--bg2) 100%);min-height:100vh}
-.stage{min-height:92vh;display:grid;place-items:center;padding:24px 16px;perspective:1100px}
-.wrap{display:grid;justify-items:center;gap:28px}
-.hello{color:#e8f3ee;font-size:17px;margin:0;text-align:center;max-width:30ch}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background-image:radial-gradient(120% 70% at 50% 0%,transparent 40%,var(--bg2) 100%)}
+.hand{font-family:"Nanum Pen Script",cursive;color:var(--pen);line-height:1.05}
+.stage{min-height:100vh;display:grid;place-items:center;padding:28px 16px 40px}
+.stage[hidden],.sheet[hidden]{display:none}
+.wrap{display:grid;justify-items:center}
 
-.morning{text-align:center;color:#f4faf6}
-.bg{margin:0;font-weight:800;font-stretch:120%;font-size:clamp(44px,13vw,72px);line-height:1;letter-spacing:-.02em}
-.ask{margin:8px 0 14px;font-size:19px}
-.moods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:360px}
-.mood{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#f4faf6;cursor:pointer}
-.mood[aria-pressed=true]{background:#f4faf6;color:var(--ink);border-color:#f4faf6}
-.mood:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* post-it */
+.note{position:relative;z-index:5;width:min(270px,74vw);background:var(--postit);padding:18px 18px 16px;transform:rotate(-3deg);
+  box-shadow:0 14px 18px -12px rgba(0,0,0,.5);margin-bottom:-26px;margin-left:8vw;
+  background-image:linear-gradient(transparent 85%,rgba(0,0,0,.05))}
+.note::before{content:"";position:absolute;left:30%;top:-11px;width:84px;height:24px;background:rgba(255,255,255,.55);transform:rotate(2deg)}
+.note h1{margin:0;font-size:38px;font-weight:400}
+.note p{margin:2px 0 8px;font-size:27px}
+.chk{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;font-size:27px}
+.chk .sq{flex:none;width:22px;height:22px;border:2px solid var(--pen);border-radius:2px;position:relative;transform:rotate(-2deg)}
+.chk svg{position:absolute;inset:-6px;width:34px;height:34px;overflow:visible}
+.chk path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.chk[aria-pressed=true] path{animation:draw .28s ease-out forwards}
+.chk[aria-pressed=true] path+path{animation-delay:.12s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chk:focus-visible{outline:2px dashed var(--pen);outline-offset:2px}
+.reply{min-height:1.1em;margin:8px 0 0;font-size:25px}
+
 /* scatola 3D */
-.scene{--w:min(300px,76vw);position:relative;width:var(--w);height:calc(var(--w)*.6);margin-top:calc(var(--w)*.5);margin-bottom:22px;perspective:1100px;perspective-origin:50% -30%}
+.scene{--w:min(300px,76vw);position:relative;width:var(--w);height:calc(var(--w)*.6);margin:calc(var(--w)*.36) 0 26px;perspective:1100px;perspective-origin:50% -30%;cursor:pointer}
 .b3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-22deg)}
 .face{position:absolute;backface-visibility:hidden}
 .f-front{inset:0;background:var(--paper);overflow:hidden;padding:7% 8%;display:flex;flex-direction:column;
@@ -48,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 .f-inleft{top:0;height:100%;background:linear-gradient(90deg,#a7a498,#c4c1b5)}
 .paper{position:absolute;left:9%;width:82%;top:7%;height:90%;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.25);
   background-image:linear-gradient(transparent 32.5%,rgba(0,0,0,.08) 33%,transparent 33.6%,transparent 65.9%,rgba(0,0,0,.08) 66.4%,transparent 67%),
-  repeating-linear-gradient(transparent 0 9px,#dddcd4 9px 10px);background-size:100% 100%,70% 100%;background-repeat:no-repeat,no-repeat;background-position:0 0,50% 0}
+  repeating-linear-gradient(transparent 0 9px,#dddcd4 9px 10px);background-size:100% 100%,70% 100%;background-repeat:no-repeat;background-position:0 0,50% 0}
 .lid{position:absolute;left:0;top:0;width:100%;transform-origin:50% 0;transform-style:preserve-3d}
 .lid>div{position:absolute;inset:0;backface-visibility:hidden}
 .lid-out{background:#f3f2ec;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center}
@@ -59,69 +70,81 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 .brand{position:relative;font-weight:800;font-stretch:118%;font-size:clamp(28px,8.5vw,38px);line-height:1;letter-spacing:-.01em;margin:0}
 .brand sup{font-size:.35em;font-weight:500;vertical-align:top;margin-left:2px}
 .dose{position:relative;font-stretch:75%;font-weight:600;font-size:13px;margin:6px 0 0;color:var(--soft);white-space:nowrap;line-height:1.25}
-.small{position:relative;margin-top:auto;font-size:10px;line-height:1.3;color:var(--soft);font-stretch:80%;max-width:56%}
+.label{position:relative;margin-top:auto;width:62%;background:#fff;border:1px solid #c9ccd0;padding:4px 7px;font-size:10px;line-height:1.35;color:#3d464e;font-stretch:80%;transform:rotate(-1deg)}
+.label b{font-weight:700}
 .cross{position:absolute;right:9%;bottom:12%;width:30px;height:30px;z-index:1}
 .shadow{position:absolute;left:-4%;right:-4%;bottom:-26px;height:34px;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(3px)}
-.hello{transition:opacity .2s}
-.btn{font:inherit;font-weight:700;font-stretch:90%;font-size:17px;border:0;border-radius:999px;padding:13px 26px;min-height:48px;
-  background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #b8930f;transition:transform .1s,box-shadow .1s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8930f}
-.btn:focus-visible,.opt:focus-within,textarea:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.open{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;color:#f4f1d0;font-size:30px;min-height:48px;padding:4px 10px}
+.open svg{width:38px;height:30px}
+.open:focus-visible{outline:2px dashed #f4f1d0;outline-offset:3px}
 
 /* foglio illustrativo */
-.sheet{width:min(640px,calc(100% - 24px));margin:0 auto 64px;background:var(--paper);padding:clamp(22px,5vw,44px);
+.sheet{width:min(640px,calc(100% - 24px));margin:24px auto 64px;background:var(--paper);padding:clamp(22px,5vw,44px);
   box-shadow:0 20px 50px -20px rgba(0,0,0,.6);transform-origin:0 0;
   background-image:repeating-linear-gradient(180deg,transparent 0 239px,rgba(0,0,0,.06) 239px 240px,transparent 240px 480px)}
-.sheet[hidden],.stage[hidden]{display:none}
 .head{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
 .head p{margin:0;font-size:13px;color:var(--soft);font-stretch:80%}
-.head h1{margin:4px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-stretch:115%;font-weight:800;text-wrap:balance}
-h2{font-size:17px;font-weight:800;font-stretch:90%;margin:26px 0 6px}
+.head h2{margin:4px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-stretch:115%;font-weight:800}
+h3{font-size:17px;font-weight:800;font-stretch:90%;margin:26px 0 6px}
 .sheet p,.sheet li{max-width:62ch}
 .sheet ul{padding-left:18px;margin:6px 0}
 .sheet li{margin:3px 0}
 .fine{font-size:13px;color:var(--soft)}
+.margin{display:block;font-size:24px;margin:4px 0 0 12px;transform:rotate(-1.5deg)}
 
-/* questionario */
-.survey{margin-top:28px;border:2px solid var(--ink);padding:clamp(16px,4vw,26px);position:relative}
-.survey h2{margin-top:0}
+/* modulo */
+.form{margin-top:28px;border:2px solid var(--ink);padding:clamp(16px,4vw,26px)}
+.form h3{margin-top:0}
 fieldset{border:0;padding:0;margin:22px 0 0}
-legend{font-weight:700;padding:0;margin-bottom:8px}
-.opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);margin-top:-1.5px;cursor:pointer;background:#fff}
-.opt input{width:20px;height:20px;accent-color:var(--green);flex:none;margin:0}
-.opt:has(input:checked){border-color:var(--green);background:#eaf5ef;position:relative}
-.range{display:grid;gap:6px}
-input[type=range]{width:100%;accent-color:var(--green);height:32px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:20px;height:20px;border:1.5px solid var(--ink);position:relative}
+.box svg{position:absolute;inset:-7px;width:34px;height:34px;overflow:visible}
+.box path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.opt input:checked+.box path{animation:draw .26s ease-out forwards}
+.opt input:checked+.box path+path{animation-delay:.1s}
+.opt input:focus-visible+.box{outline:2px solid var(--pen);outline-offset:3px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin-top:4px}
+.scale label{position:relative;display:grid;place-items:center;height:44px;font-weight:700;font-stretch:85%;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale svg{position:absolute;inset:2px;width:calc(100% - 4px);height:40px;overflow:visible;pointer-events:none}
+.scale ellipse{fill:none;stroke:var(--pen);stroke-width:2.5;stroke-dasharray:120;stroke-dashoffset:120}
+.scale input:checked~svg ellipse{animation:draw .35s ease-out forwards}
+.scale input:focus-visible~span{outline:2px solid var(--pen);outline-offset:4px}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
-.verdict{font-weight:700;font-stretch:85%}
-textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);padding:10px 12px;min-height:90px;resize:vertical;background:#fff;color:var(--ink)}
+textarea{width:100%;font-family:"Nanum Pen Script",cursive;font-size:28px;line-height:32px;color:var(--pen);border:0;border-bottom:1px solid var(--line);
+  padding:2px 4px;min-height:98px;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+textarea:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 .send{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.send .btn{box-shadow:0 6px 0 #b8930f}
+.submit{font:inherit;font-weight:800;font-stretch:90%;font-size:16px;min-height:48px;padding:10px 20px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.submit:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 .err{color:#b3261e;font-size:14px;margin:0}
-
 .stamp{display:none;text-align:center;padding:30px 10px 10px}
 .stamp .seal{display:inline-block;border:4px solid var(--green);color:var(--green);font-weight:800;font-stretch:110%;
   font-size:clamp(22px,6vw,30px);padding:10px 22px;border-radius:8px;transform:rotate(-6deg);line-height:1.1}
+.stamp .hand{font-size:30px;margin-top:14px}
 .done .stamp{display:block}.done .stamp .seal{animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
 .done form{display:none}
 @keyframes stamp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--soft);font-stretch:80%}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.chk path,.box path,.scale ellipse{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
 
 <section class="stage" id="stage">
   <div class="wrap">
-    <div class="morning">
-      <h1 class="bg">Buongiorno.</h1>
-      <p class="ask">Come stai oggi?</p>
-      <div class="moods" id="moods" role="group" aria-label="Come stai oggi"></div>
+    <div class="note hand">
+      <h1>Buongiorno Orsetto</h1>
+      <p>come stai oggi?</p>
+      <div id="moods" role="group" aria-label="Come stai oggi"></div>
+      <p class="reply" id="reply" aria-live="polite"></p>
     </div>
-    <div class="scene" aria-hidden="true">
+
+    <div class="scene" id="scene" aria-hidden="true">
       <div class="shadow" id="shadow"></div>
-      <div class="b3" id="box">
+      <div class="b3" id="b3">
         <div class="face f-inback"></div>
         <div class="face f-inleft"></div>
         <div class="paper" id="paper"></div>
@@ -129,29 +152,32 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
         <div class="face f-front">
           <div class="band"></div>
           <p class="brand">Tiratisù<sup>®</sup></p>
-          <p class="dose">500 mg<br>20 compresse di pazienza</p>
-          <p class="small">Medicinale da letto. Leggere attentamente il foglio illustrativo.</p>
+          <p class="dose">500 mg, 20 compresse di pazienza</p>
+          <div class="label"><b>Paziente:</b> Orsetto<br><b>Prescritto da:</b> uno che non è gay</div>
           <svg class="cross" viewBox="0 0 34 34"><path fill="#fff" d="M12 2h10v10h10v10H22v10H12V22H2V12h10z"/><path fill="#0e8a5f" d="M13.5 3.5h7v10h10v7h-10v10h-7v-10h-10v-7h10z"/></svg>
         </div>
         <div class="lid" id="lid"><div class="lid-out"><span>Aprire qui</span></div><div class="lid-in"></div></div>
       </div>
     </div>
-    <p class="hello" id="reply" aria-live="polite">Comunque ti ho preso una cosa in farmacia.</p>
-    <button class="btn" id="openBtn" type="button">Apri la confezione</button>
+
+    <button class="open hand" id="openBtn" type="button">
+      <svg viewBox="0 0 38 30" aria-hidden="true"><path d="M4 26 C 10 14, 20 8, 32 6 M24 2 L33 6 L27 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      aprila
+    </button>
   </div>
 </section>
 
 <article class="sheet" id="sheet" hidden>
-<div class="sheet-in" id="sheetIn">
+<div id="sheetIn">
   <header class="head">
     <p>Foglio illustrativo: informazioni per la paziente</p>
-    <h1>Tiratisù 500 mg</h1>
+    <h2>Tiratisù 500 mg</h2>
   </header>
 
-  <h2>1. Che cos'è Tiratisù</h2>
+  <h3>1. Che cos'è Tiratisù</h3>
   <p>Un preparato a base di niente, da prendere con il telefono in mano e la coperta fino al naso. Ti tiene compagnia finché il corpo non ha finito di fare il suo lavoro.</p>
 
-  <h2>2. Come prenderlo</h2>
+  <h3>2. Come prenderlo</h3>
   <ul>
     <li>Acqua anche se non hai sete. Sì, anche adesso.</li>
     <li>Una puntata alla volta. Se poi diventano sei, nessuno lo deve sapere.</li>
@@ -159,7 +185,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
     <li>Dormire di pomeriggio senza sentirsi in colpa.</li>
   </ul>
 
-  <h2>3. Non prendere Tiratisù insieme a</h2>
+  <h3>3. Non prendere Tiratisù insieme a</h3>
   <ul>
     <li>Gruppi WhatsApp con 200 notifiche non lette.</li>
     <li>Chi ti chiede «ma ti eri coperta?».</li>
@@ -167,56 +193,41 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
     <li>Vocali da quattro minuti.</li>
   </ul>
 
-  <h2>4. Avvertenze</h2>
+  <h3>4. Avvertenze</h3>
   <p>Guarire in fretta. Per la cena con delitto serve una vittima in grado di stare seduta a tavola.</p>
 
-  <h2>5. Possibili effetti indesiderati</h2>
+  <h3>5. Possibili effetti indesiderati</h3>
   <p><strong>Comuni:</strong> voce da camionista, naso rosso, lamentele a caso.<br>
   <strong>Rari:</strong> un mezzo sorriso leggendo questa pagina.<br>
-  <strong>Molto rari:</strong> rispondere sul serio al questionario qui sotto.</p>
+  <strong>Molto rari:</strong> arrivare in fondo senza dare del gay a nessuno.</p>
+  <span class="margin hand">(tanto lo so che ci hai già pensato)</span>
 
-  <div class="survey" id="survey">
-    <h2>6. Segnalazione degli effetti</h2>
+  <div class="form" id="survey">
+    <h3>6. Modulo di segnalazione</h3>
     <p class="fine">Il produttore raccoglie le segnalazioni per migliorare il prodotto. Rispondi sinceramente, tanto non ti giudico.</p>
 
     <form id="form" novalidate>
-      <fieldset>
-        <legend>La cena con delitto. Quando ti posso far fuori?</legend>
-        <div id="q1"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>E se l'università fa saltare la cena, che facciamo?</legend>
-        <div id="q5"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>A letto, cosa ti tira su?</legend>
-        <div id="q2"></div>
-      </fieldset>
-
+      <fieldset><legend>La cena con delitto. Quando ti posso far fuori?</legend><div id="q1"></div></fieldset>
+      <fieldset><legend>E se l'università fa saltare la cena, che facciamo?</legend><div id="q5"></div></fieldset>
+      <fieldset><legend>A letto, cosa ti tira su?</legend><div id="q2"></div></fieldset>
       <fieldset>
         <legend>Da 1 a 10, quanto è molesto chi ti ha mandato questa pagina?</legend>
-        <div class="range">
-          <input type="range" id="q3" min="1" max="10" value="5" aria-describedby="q3v">
-          <div class="ends"><span>1, per niente</span><span class="verdict" id="q3v">5, si sopporta</span><span>10, bloccalo</span></div>
-        </div>
+        <div class="scale" id="q3"></div>
+        <div class="ends"><span>per niente</span><span>bloccalo</span></div>
       </fieldset>
-
       <fieldset>
         <legend><label for="q4">Una cosa che vorresti fare quando stai meglio. Anche una cavolata.</label></legend>
-        <textarea id="q4" maxlength="400" placeholder="Scrivi qui, se ti va"></textarea>
+        <textarea id="q4" maxlength="400"></textarea>
       </fieldset>
-
       <div class="send">
-        <button class="btn" type="submit" id="sendBtn">Invia la segnalazione</button>
+        <button class="submit" type="submit" id="sendBtn">Invia la segnalazione</button>
         <p class="err" id="err" role="alert"></p>
       </div>
     </form>
 
     <div class="stamp" aria-live="polite">
       <span class="seal">Segnalazione<br>ricevuta</span>
-      <p>Ora metti giù il telefono e dormi.</p>
+      <p class="hand">ora metti giù il telefono e dormi, Orsetto</p>
     </div>
   </div>
 
@@ -230,11 +241,22 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
 
 <script>
 {
+  const MOODS = [
+    ["morire", "voglio morire", "non ancora, c'è una cena con delitto in programma"],
+    ["peggio", "peggio di ieri", "lo sospettavo. per questo c'è la scatola"],
+    ["cosi", "così così", "meglio di niente. la scatola aiuta"],
+    ["quasi", "quasi bene", "bene, questa ti serve per l'ultimo pezzo"]
+  ];
   const Q1 = [
     ["prima14", "Prima del 14, se guarisco in tempo"],
     ["dopo18", "Dopo il 18, appena finisco con l'università"],
     ["decidi", "Quando vuoi, decidi tu"],
     ["vediamo", "Vediamo più avanti"]
+  ];
+  const Q5 = [
+    ["sposto", "La sposto io, non se ne parla di saltarla"],
+    ["vediamo", "Vediamo come va"],
+    ["pazienza", "Pazienza, sarà per un'altra volta"]
   ];
   const Q2 = [
     ["serie", "Una serie TV"],
@@ -242,38 +264,34 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
     ["cibo", "Qualcosa di buono da mangiare"],
     ["grattini", "I tuoi grattini"]
   ];
-  const Q5 = [
-    ["sposto", "La sposto io, non se ne parla di saltarla"],
-    ["vediamo", "Vediamo come va"],
-    ["pazienza", "Pazienza, sarà per un'altra volta"]
-  ];
-  const MOODS = [
-    ["morire", "Voglio morire", "Non ancora, c'è una cena con delitto in programma. Intanto ti ho preso una cosa in farmacia."],
-    ["peggio", "Peggio di ieri", "Eh, lo sospettavo. Intanto ti ho preso una cosa in farmacia."],
-    ["cosi", "Così così", "Meglio di niente. Ti ho preso comunque una cosa in farmacia."],
-    ["quasi", "Quasi bene", "Bene. Questa allora ti serve per l'ultimo pezzo."]
-  ];
+  const X = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 9 C 14 15, 20 21, 27 27"/><path d="M26 7 C 20 14, 14 21, 7 28"/></svg>';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // post-it
   let mood = null;
   const moodsEl = document.getElementById('moods');
-  moodsEl.innerHTML = MOODS.map(([v, t]) => `<button type="button" class="mood" data-v="${v}" aria-pressed="false">${t}</button>`).join('');
+  const reply = document.getElementById('reply');
+  moodsEl.innerHTML = MOODS.map(([v, t]) =>
+    `<button type="button" class="chk hand" data-v="${v}" aria-pressed="false"><span class="sq">${X}</span>${t}</button>`).join('');
   moodsEl.addEventListener('click', e => {
-    const b = e.target.closest('.mood'); if (!b) return;
+    const b = e.target.closest('.chk'); if (!b) return;
     mood = b.dataset.v;
-    moodsEl.querySelectorAll('.mood').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const rep = document.getElementById('reply');
-    rep.textContent = MOODS.find(m => m[0] === mood)[2];
-    if (!reduce) rep.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    moodsEl.querySelectorAll('.chk').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    reply.textContent = MOODS.find(m => m[0] === mood)[2];
+    if (!reduce) reply.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' });
   });
 
-  const VERDICT = ["per niente, anzi","per niente, anzi","il giusto","il giusto","si sopporta","si sopporta","parecchio","parecchio","bloccalo","bloccalo"];
-
+  // modulo
   const opts = (name, list) => list.map(([v, t]) =>
-    `<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('');
+    `<label class="opt"><input type="radio" name="${name}" value="${v}"><span class="box">${X}</span><span>${t}</span></label>`).join('');
   document.getElementById('q1').innerHTML = opts('q1', Q1);
-  document.getElementById('q2').innerHTML = opts('q2', Q2);
   document.getElementById('q5').innerHTML = opts('q5', Q5);
+  document.getElementById('q2').innerHTML = opts('q2', Q2);
+  document.getElementById('q3').innerHTML = Array.from({ length: 10 }, (_, i) =>
+    `<label><input type="radio" name="q3" value="${i + 1}"><span>${i + 1}</span><svg viewBox="0 0 30 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="15" cy="20" rx="13.5" ry="17" transform="rotate(-8 15 20)"/></svg></label>`).join('');
 
-  const box = document.getElementById('box');
+  // scatola
+  const b3 = document.getElementById('b3');
   const lid = document.getElementById('lid');
   const paper = document.getElementById('paper');
   const shadow = document.getElementById('shadow');
@@ -281,10 +299,8 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
   const sheet = document.getElementById('sheet');
   const sheetIn = document.getElementById('sheetIn');
   const openBtn = document.getElementById('openBtn');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasLinear = window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)');
 
-  // Molla smorzata campionata in una curva linear(): rimbalzo fisico, non un ease generico.
   function spring(k, c) {
     const w0 = Math.sqrt(k), z = c / (2 * w0), wd = w0 * Math.sqrt(1 - z * z);
     const T = Math.log(400) / (z * w0);
@@ -296,49 +312,41 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
   }
   const LID = spring(110, 13), PAPER = spring(160, 17), MORPH = spring(190, 25);
 
-  // Geometria della scatola calcolata sulla larghezza reale
+  let D = 0, opened = false;
+  const lidAt = deg => `translateZ(${-D / 2}px) rotateX(${deg}deg)`;
   function layout() {
-    const W = box.offsetWidth, H = box.offsetHeight, D = Math.round(W * .3);
-    box.dataset.d = D;
-    box.querySelector('.f-front').style.transform = `translateZ(${D / 2}px)`;
-    box.querySelector('.f-inback').style.transform = `translateZ(${-D / 2}px)`;
+    const W = b3.offsetWidth; D = Math.round(W * .3);
+    b3.querySelector('.f-front').style.transform = `translateZ(${D / 2}px)`;
+    b3.querySelector('.f-inback').style.transform = `translateZ(${-D / 2}px)`;
     for (const [sel, x] of [['.f-right', W - D / 2], ['.f-inleft', -D / 2]]) {
-      const el = box.querySelector(sel);
+      const el = b3.querySelector(sel);
       el.style.width = D + 'px'; el.style.left = x + 'px'; el.style.transform = 'rotateY(90deg)';
     }
     lid.style.height = D + 'px';
-    if (!box.classList.contains('opened')) lid.style.transform = lidAt(90);
+    if (!opened) lid.style.transform = lidAt(90);
   }
-  const lidAt = deg => `translateZ(${-box.dataset.d / 2}px) rotateX(${deg}deg)`;
   layout();
-  const lo = new ResizeObserver(layout); lo.observe(box);
-
+  const ro = new ResizeObserver(layout); ro.observe(b3);
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
-  openBtn.addEventListener('click', async () => {
+  async function openBox() {
+    if (opened) return;
+    opened = true;
     openBtn.disabled = true;
     if (reduce) { stage.hidden = true; sheet.hidden = false; scrollTo(0, 0); return; }
-    box.classList.add('opened');
-    openBtn.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.94)' }], { duration: 180, fill: 'forwards' });
-    document.getElementById('reply').style.opacity = 0;
+    openBtn.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
 
-    // anticipazione: la scatola si solleva appena, l'ombra si stringe
     const base = 'rotateX(-14deg) rotateY(-22deg)';
-    box.animate([{ transform: base }, { transform: base + ' translateY(-8px)' }, { transform: base }],
-      { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
-    shadow.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: .7 }, { transform: 'scale(1)', opacity: 1 }],
-      { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    b3.animate([{ transform: base }, { transform: base + ' translateY(-8px)' }, { transform: base }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    shadow.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
     await wait(260);
 
-    // il coperchio ruota sulla cerniera posteriore e rimbalza un filo
     lid.animate([{ transform: lidAt(90) }, { transform: lidAt(208) }], { ...LID, fill: 'forwards' });
     await wait(LID.duration * .35);
 
-    // il foglietto esce dalla scatola
     paper.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-80%) rotateZ(-2.5deg)' }], { ...PAPER, fill: 'forwards' });
     await wait(PAPER.duration + 220);
 
-    // il foglietto diventa la pagina (FLIP)
     const r = paper.getBoundingClientRect();
     stage.hidden = true; sheet.hidden = false; scrollTo(0, 0);
     const sr = sheet.getBoundingClientRect();
@@ -347,15 +355,12 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
     const from = `translate(${r.left - sr.left}px, ${r.top - sr.top}px) scale(${r.width / sr.width}, ${r.height / visH}) rotate(-2.5deg)`;
     sheet.animate([{ transform: from, clipPath: cut }, { transform: 'none', clipPath: cut }], MORPH);
     sheetIn.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: MORPH.duration + 200, easing: 'ease-out' });
-  });
-  const range = document.getElementById('q3');
-  const verdict = document.getElementById('q3v');
-  range.addEventListener('input', () => { verdict.textContent = range.value + ', ' + VERDICT[range.value - 1]; });
+  }
+  openBtn.addEventListener('click', openBox);
+  document.getElementById('scene').addEventListener('click', openBox);
 
-  // Nell'anteprima le risposte restano qui. Nella versione per GitHub Pages
-  // questa funzione le salva su Supabase.
-  const saved = [];
-  async function saveAnswers(row) { saved.push(row); }
+  // invio. Nella versione con database questa funzione salva su Supabase.
+  async function saveAnswers(row) { return row; }
 
   const form = document.getElementById('form');
   const err = document.getElementById('err');
@@ -363,13 +368,12 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);p
     e.preventDefault();
     const pick = n => (form.querySelector(`input[name=${n}]:checked`) || {}).value || null;
     const row = {
-      umore: mood,
-      q1: pick('q1'), q5: pick('q5'), q2: pick('q2'),
-      q3: Number(range.value),
+      umore: mood, q1: pick('q1'), q5: pick('q5'), q2: pick('q2'),
+      q3: pick('q3') ? Number(pick('q3')) : null,
       q4: document.getElementById('q4').value.trim() || null,
       inviato: new Date().toString()
     };
-    if (!row.q1 && !row.q5 && !row.q2 && !row.q4) { err.textContent = 'Rispondi almeno a una domanda.'; return; }
+    if (!row.q1 && !row.q5 && !row.q2 && !row.q3 && !row.q4) { err.textContent = 'Crocetta almeno una risposta.'; return; }
     err.textContent = '';
     const btn = document.getElementById('sendBtn');
     btn.disabled = true; btn.textContent = 'Invio in corso';
