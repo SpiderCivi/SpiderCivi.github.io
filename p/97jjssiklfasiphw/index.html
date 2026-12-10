@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buongiorno</title>
+<meta name="claude:search" content="Una pagina ironica a forma di confezione di medicinale finto, il Tiratisù, per chi è a letto malato. Si apre col buongiorno e una domanda su come stai, poi si apre la scatola, esce il foglio illustrativo con posologia e controindicazioni scherzose, e in fondo un breve questionario a cui rispondere. Somiglia a un bugiardino da farmacia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: asciutta, ironica, zero miele: parla come un bugiardino che sa di essere ridicolo.
+   IDEA: una scatola di medicinale finto, il Tiratisù, con il suo foglio illustrativo.
+   PICTURE: la confezione al centro; al tocco si apre il coperchio ed esce il foglio piegato.
+   COLOUR and TYPE: verde farmacia pieno come fondo, carta bianca, giallo da farmaco generico; Archivo largo e stretto.
+   LAYOUT: una colonna centrata come un foglietto vero; la scatola fa da primo schermo. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#0e6b4f,#0a3d2e);--bg2:light-dark(#0b5a42,#082f24);
+  --paper:light-dark(#fbfbf7,#eceae2);--ink:#1a2229;--soft:#56606a;
+  --green:#0e8a5f;--yellow:#f3c623;--line:#d9d8d0}
+:root[data-theme=light]{color-scheme:light;--bg:#0e6b4f;--bg2:#0b5a42;--paper:#fbfbf7}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a3d2e;--bg2:#082f24;--paper:#eceae2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(120% 70% at 50% 0%,transparent 40%,var(--bg2) 100%);min-height:100vh}
+.stage{min-height:92vh;display:grid;place-items:center;padding:24px 16px;perspective:1100px}
+.wrap{display:grid;justify-items:center;gap:28px}
+.hello{color:#e8f3ee;font-size:17px;margin:0;text-align:center;max-width:30ch}
+
+.morning{text-align:center;color:#f4faf6}
+.bg{margin:0;font-weight:800;font-stretch:120%;font-size:clamp(44px,13vw,72px);line-height:1;letter-spacing:-.02em}
+.ask{margin:8px 0 14px;font-size:19px}
+.moods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:360px}
+.mood{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#f4faf6;cursor:pointer}
+.mood[aria-pressed=true]{background:#f4faf6;color:var(--ink);border-color:#f4faf6}
+.mood:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* scatola 3D */
+.scene{--w:min(300px,76vw);position:relative;width:var(--w);height:calc(var(--w)*.6);margin-top:calc(var(--w)*.5);margin-bottom:22px;perspective:1100px;perspective-origin:50% -30%}
+.b3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-22deg)}
+.face{position:absolute;backface-visibility:hidden}
+.f-front{inset:0;background:var(--paper);overflow:hidden;padding:7% 8%;display:flex;flex-direction:column;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.7),transparent 40%,rgba(0,0,0,.04))}
+.f-right{top:0;height:100%;background:linear-gradient(90deg,#e2e0d6,#cfcdc2);display:grid;place-items:center;overflow:hidden}
+.f-right span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;font-stretch:80%;color:#6b7279;white-space:nowrap}
+.f-right::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--yellow);filter:brightness(.88)}
+.f-inback{inset:0;background:linear-gradient(#8f8c80,#c9c6ba 55%)}
+.f-inleft{top:0;height:100%;background:linear-gradient(90deg,#a7a498,#c4c1b5)}
+.paper{position:absolute;left:9%;width:82%;top:7%;height:90%;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.25);
+  background-image:linear-gradient(transparent 32.5%,rgba(0,0,0,.08) 33%,transparent 33.6%,transparent 65.9%,rgba(0,0,0,.08) 66.4%,transparent 67%),
+  repeating-linear-gradient(transparent 0 9px,#dddcd4 9px 10px);background-size:100% 100%,70% 100%;background-repeat:no-repeat,no-repeat;background-position:0 0,50% 0}
+.lid{position:absolute;left:0;top:0;width:100%;transform-origin:50% 0;transform-style:preserve-3d}
+.lid>div{position:absolute;inset:0;backface-visibility:hidden}
+.lid-out{background:#f3f2ec;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center}
+.lid-out span{font-size:10px;font-weight:600;color:#8a9097;font-stretch:80%;border-bottom:1px dashed #b9bcbf;padding-bottom:2px}
+.lid-in{background:#d4d1c5;transform:rotateY(180deg)}
+.band{position:absolute;right:-12%;top:0;bottom:0;width:38%;background:var(--yellow);transform:skewX(-14deg)}
+.band::before{content:"";position:absolute;left:-14%;top:0;bottom:0;width:12%;background:var(--green)}
+.brand{position:relative;font-weight:800;font-stretch:118%;font-size:clamp(28px,8.5vw,38px);line-height:1;letter-spacing:-.01em;margin:0}
+.brand sup{font-size:.35em;font-weight:500;vertical-align:top;margin-left:2px}
+.dose{position:relative;font-stretch:75%;font-weight:600;font-size:13px;margin:6px 0 0;color:var(--soft);white-space:nowrap;line-height:1.25}
+.small{position:relative;margin-top:auto;font-size:10px;line-height:1.3;color:var(--soft);font-stretch:80%;max-width:56%}
+.cross{position:absolute;right:9%;bottom:12%;width:30px;height:30px;z-index:1}
+.shadow{position:absolute;left:-4%;right:-4%;bottom:-26px;height:34px;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(3px)}
+.hello{transition:opacity .2s}
+.btn{font:inherit;font-weight:700;font-stretch:90%;font-size:17px;border:0;border-radius:999px;padding:13px 26px;min-height:48px;
+  background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #b8930f;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8930f}
+.btn:focus-visible,.opt:focus-within,textarea:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* foglio illustrativo */
+.sheet{width:min(640px,calc(100% - 24px));margin:0 auto 64px;background:var(--paper);padding:clamp(22px,5vw,44px);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.6);transform-origin:0 0;
+  background-image:repeating-linear-gradient(180deg,transparent 0 239px,rgba(0,0,0,.06) 239px 240px,transparent 240px 480px)}
+.sheet[hidden],.stage[hidden]{display:none}
+.head{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.head p{margin:0;font-size:13px;color:var(--soft);font-stretch:80%}
+.head h1{margin:4px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-stretch:115%;font-weight:800;text-wrap:balance}
+h2{font-size:17px;font-weight:800;font-stretch:90%;margin:26px 0 6px}
+.sheet p,.sheet li{max-width:62ch}
+.sheet ul{padding-left:18px;margin:6px 0}
+.sheet li{margin:3px 0}
+.fine{font-size:13px;color:var(--soft)}
+
+/* questionario */
+.survey{margin-top:28px;border:2px solid var(--ink);padding:clamp(16px,4vw,26px);position:relative}
+.survey h2{margin-top:0}
+fieldset{border:0;padding:0;margin:22px 0 0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);margin-top:-1.5px;cursor:pointer;background:#fff}
+.opt input{width:20px;height:20px;accent-color:var(--green);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--green);background:#eaf5ef;position:relative}
+.range{display:grid;gap:6px}
+input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.verdict{font-weight:700;font-stretch:85%}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);padding:10px 12px;min-height:90px;resize:vertical;background:#fff;color:var(--ink)}
+.send{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.send .btn{box-shadow:0 6px 0 #b8930f}
+.err{color:#b3261e;font-size:14px;margin:0}
+
+.stamp{display:none;text-align:center;padding:30px 10px 10px}
+.stamp .seal{display:inline-block;border:4px solid var(--green);color:var(--green);font-weight:800;font-stretch:110%;
+  font-size:clamp(22px,6vw,30px);padding:10px 22px;border-radius:8px;transform:rotate(-6deg);line-height:1.1}
+.done .stamp{display:block}.done .stamp .seal{animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
+.done form{display:none}
+@keyframes stamp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--soft);font-stretch:80%}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="stage" id="stage">
+  <div class="wrap">
+    <div class="morning">
+      <h1 class="bg">Buongiorno.</h1>
+      <p class="ask">Come stai oggi?</p>
+      <div class="moods" id="moods" role="group" aria-label="Come stai oggi"></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="shadow" id="shadow"></div>
+      <div class="b3" id="box">
+        <div class="face f-inback"></div>
+        <div class="face f-inleft"></div>
+        <div class="paper" id="paper"></div>
+        <div class="face f-right"><span>Tiratisù 500 mg</span></div>
+        <div class="face f-front">
+          <div class="band"></div>
+          <p class="brand">Tiratisù<sup>®</sup></p>
+          <p class="dose">500 mg<br>20 compresse di pazienza</p>
+          <p class="small">Medicinale da letto. Leggere attentamente il foglio illustrativo.</p>
+          <svg class="cross" viewBox="0 0 34 34"><path fill="#fff" d="M12 2h10v10h10v10H22v10H12V22H2V12h10z"/><path fill="#0e8a5f" d="M13.5 3.5h7v10h10v7h-10v10h-7v-10h-10v-7h10z"/></svg>
+        </div>
+        <div class="lid" id="lid"><div class="lid-out"><span>Aprire qui</span></div><div class="lid-in"></div></div>
+      </div>
+    </div>
+    <p class="hello" id="reply" aria-live="polite">Comunque ti ho preso una cosa in farmacia.</p>
+    <button class="btn" id="openBtn" type="button">Apri la confezione</button>
+  </div>
+</section>
+
+<article class="sheet" id="sheet" hidden>
+<div class="sheet-in" id="sheetIn">
+  <header class="head">
+    <p>Foglio illustrativo: informazioni per la paziente</p>
+    <h1>Tiratisù 500 mg</h1>
+  </header>
+
+  <h2>1. Che cos'è Tiratisù</h2>
+  <p>Un preparato a base di niente, da prendere con il telefono in mano e la coperta fino al naso. Ti tiene compagnia finché il corpo non ha finito di fare il suo lavoro.</p>
+
+  <h2>2. Come prenderlo</h2>
+  <ul>
+    <li>Acqua anche se non hai sete. Sì, anche adesso.</li>
+    <li>Una puntata alla volta. Se poi diventano sei, nessuno lo deve sapere.</li>
+    <li>Brodo solo se qualcuno insiste. Di solito qualcuno insiste.</li>
+    <li>Dormire di pomeriggio senza sentirsi in colpa.</li>
+  </ul>
+
+  <h2>3. Non prendere Tiratisù insieme a</h2>
+  <ul>
+    <li>Gruppi WhatsApp con 200 notifiche non lette.</li>
+    <li>Chi ti chiede «ma ti eri coperta?».</li>
+    <li>Ricerche su Google dei sintomi alle tre di notte.</li>
+    <li>Vocali da quattro minuti.</li>
+  </ul>
+
+  <h2>4. Avvertenze</h2>
+  <p>Guarire in fretta. Per la cena con delitto serve una vittima in grado di stare seduta a tavola.</p>
+
+  <h2>5. Possibili effetti indesiderati</h2>
+  <p><strong>Comuni:</strong> voce da camionista, naso rosso, lamentele a caso.<br>
+  <strong>Rari:</strong> un mezzo sorriso leggendo questa pagina.<br>
+  <strong>Molto rari:</strong> rispondere sul serio al questionario qui sotto.</p>
+
+  <div class="survey" id="survey">
+    <h2>6. Segnalazione degli effetti</h2>
+    <p class="fine">Il produttore raccoglie le segnalazioni per migliorare il prodotto. Rispondi sinceramente, tanto non ti giudico.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>La cena con delitto. Quando ti posso far fuori?</legend>
+        <div id="q1"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>E se l'università fa saltare la cena, che facciamo?</legend>
+        <div id="q5"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>A letto, cosa ti tira su?</legend>
+        <div id="q2"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Da 1 a 10, quanto è molesto chi ti ha mandato questa pagina?</legend>
+        <div class="range">
+          <input type="range" id="q3" min="1" max="10" value="5" aria-describedby="q3v">
+          <div class="ends"><span>1, per niente</span><span class="verdict" id="q3v">5, si sopporta</span><span>10, bloccalo</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="q4">Una cosa che vorresti fare quando stai meglio. Anche una cavolata.</label></legend>
+        <textarea id="q4" maxlength="400" placeholder="Scrivi qui, se ti va"></textarea>
+      </fieldset>
+
+      <div class="send">
+        <button class="btn" type="submit" id="sendBtn">Invia la segnalazione</button>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </form>
+
+    <div class="stamp" aria-live="polite">
+      <span class="seal">Segnalazione<br>ricevuta</span>
+      <p>Ora metti giù il telefono e dormi.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Tenere fuori dalla portata dei colleghi.</span>
+    <span>Scadenza: quando ti passa.</span>
+    <span>Lotto 12/26</span>
+  </footer>
+</div>
+</article>
+
+<script>
+{
+  const Q1 = [
+    ["prima14", "Prima del 14, se guarisco in tempo"],
+    ["dopo18", "Dopo il 18, appena finisco con l'università"],
+    ["decidi", "Quando vuoi, decidi tu"],
+    ["vediamo", "Vediamo più avanti"]
+  ];
+  const Q2 = [
+    ["serie", "Una serie TV"],
+    ["dormire", "Dormire fino a mezzogiorno"],
+    ["cibo", "Qualcosa di buono da mangiare"],
+    ["grattini", "I tuoi grattini"]
+  ];
+  const Q5 = [
+    ["sposto", "La sposto io, non se ne parla di saltarla"],
+    ["vediamo", "Vediamo come va"],
+    ["pazienza", "Pazienza, sarà per un'altra volta"]
+  ];
+  const MOODS = [
+    ["morire", "Voglio morire", "Non ancora, c'è una cena con delitto in programma. Intanto ti ho preso una cosa in farmacia."],
+    ["peggio", "Peggio di ieri", "Eh, lo sospettavo. Intanto ti ho preso una cosa in farmacia."],
+    ["cosi", "Così così", "Meglio di niente. Ti ho preso comunque una cosa in farmacia."],
+    ["quasi", "Quasi bene", "Bene. Questa allora ti serve per l'ultimo pezzo."]
+  ];
+  let mood = null;
+  const moodsEl = document.getElementById('moods');
+  moodsEl.innerHTML = MOODS.map(([v, t]) => `<button type="button" class="mood" data-v="${v}" aria-pressed="false">${t}</button>`).join('');
+  moodsEl.addEventListener('click', e => {
+    const b = e.target.closest('.mood'); if (!b) return;
+    mood = b.dataset.v;
+    moodsEl.querySelectorAll('.mood').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const rep = document.getElementById('reply');
+    rep.textContent = MOODS.find(m => m[0] === mood)[2];
+    if (!reduce) rep.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  });
+
+  const VERDICT = ["per niente, anzi","per niente, anzi","il giusto","il giusto","si sopporta","si sopporta","parecchio","parecchio","bloccalo","bloccalo"];
+
+  const opts = (name, list) => list.map(([v, t]) =>
+    `<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('');
+  document.getElementById('q1').innerHTML = opts('q1', Q1);
+  document.getElementById('q2').innerHTML = opts('q2', Q2);
+  document.getElementById('q5').innerHTML = opts('q5', Q5);
+
+  const box = document.getElementById('box');
+  const lid = document.getElementById('lid');
+  const paper = document.getElementById('paper');
+  const shadow = document.getElementById('shadow');
+  const stage = document.getElementById('stage');
+  const sheet = document.getElementById('sheet');
+  const sheetIn = document.getElementById('sheetIn');
+  const openBtn = document.getElementById('openBtn');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasLinear = window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)');
+
+  // Molla smorzata campionata in una curva linear(): rimbalzo fisico, non un ease generico.
+  function spring(k, c) {
+    const w0 = Math.sqrt(k), z = c / (2 * w0), wd = w0 * Math.sqrt(1 - z * z);
+    const T = Math.log(400) / (z * w0);
+    const f = t => 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t));
+    const pts = [];
+    for (let i = 0; i <= 48; i++) pts.push(f(T * i / 48).toFixed(4));
+    pts[48] = '1';
+    return { duration: Math.round(T * 1000), easing: hasLinear ? 'linear(' + pts.join(',') + ')' : 'cubic-bezier(.2,.9,.3,1.15)' };
+  }
+  const LID = spring(110, 13), PAPER = spring(160, 17), MORPH = spring(190, 25);
+
+  // Geometria della scatola calcolata sulla larghezza reale
+  function layout() {
+    const W = box.offsetWidth, H = box.offsetHeight, D = Math.round(W * .3);
+    box.dataset.d = D;
+    box.querySelector('.f-front').style.transform = `translateZ(${D / 2}px)`;
+    box.querySelector('.f-inback').style.transform = `translateZ(${-D / 2}px)`;
+    for (const [sel, x] of [['.f-right', W - D / 2], ['.f-inleft', -D / 2]]) {
+      const el = box.querySelector(sel);
+      el.style.width = D + 'px'; el.style.left = x + 'px'; el.style.transform = 'rotateY(90deg)';
+    }
+    lid.style.height = D + 'px';
+    if (!box.classList.contains('opened')) lid.style.transform = lidAt(90);
+  }
+  const lidAt = deg => `translateZ(${-box.dataset.d / 2}px) rotateX(${deg}deg)`;
+  layout();
+  const lo = new ResizeObserver(layout); lo.observe(box);
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  openBtn.addEventListener('click', async () => {
+    openBtn.disabled = true;
+    if (reduce) { stage.hidden = true; sheet.hidden = false; scrollTo(0, 0); return; }
+    box.classList.add('opened');
+    openBtn.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.94)' }], { duration: 180, fill: 'forwards' });
+    document.getElementById('reply').style.opacity = 0;
+
+    // anticipazione: la scatola si solleva appena, l'ombra si stringe
+    const base = 'rotateX(-14deg) rotateY(-22deg)';
+    box.animate([{ transform: base }, { transform: base + ' translateY(-8px)' }, { transform: base }],
+      { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    shadow.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: .7 }, { transform: 'scale(1)', opacity: 1 }],
+      { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    await wait(260);
+
+    // il coperchio ruota sulla cerniera posteriore e rimbalza un filo
+    lid.animate([{ transform: lidAt(90) }, { transform: lidAt(208) }], { ...LID, fill: 'forwards' });
+    await wait(LID.duration * .35);
+
+    // il foglietto esce dalla scatola
+    paper.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-80%) rotateZ(-2.5deg)' }], { ...PAPER, fill: 'forwards' });
+    await wait(PAPER.duration + 220);
+
+    // il foglietto diventa la pagina (FLIP)
+    const r = paper.getBoundingClientRect();
+    stage.hidden = true; sheet.hidden = false; scrollTo(0, 0);
+    const sr = sheet.getBoundingClientRect();
+    const visH = Math.max(1, Math.min(sr.height, innerHeight - sr.top));
+    const cut = `inset(0 0 ${Math.max(0, sr.height - visH)}px 0)`;
+    const from = `translate(${r.left - sr.left}px, ${r.top - sr.top}px) scale(${r.width / sr.width}, ${r.height / visH}) rotate(-2.5deg)`;
+    sheet.animate([{ transform: from, clipPath: cut }, { transform: 'none', clipPath: cut }], MORPH);
+    sheetIn.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: MORPH.duration + 200, easing: 'ease-out' });
+  });
+  const range = document.getElementById('q3');
+  const verdict = document.getElementById('q3v');
+  range.addEventListener('input', () => { verdict.textContent = range.value + ', ' + VERDICT[range.value - 1]; });
+
+  // Nell'anteprima le risposte restano qui. Nella versione per GitHub Pages
+  // questa funzione le salva su Supabase.
+  const saved = [];
+  async function saveAnswers(row) { saved.push(row); }
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pick = n => (form.querySelector(`input[name=${n}]:checked`) || {}).value || null;
+    const row = {
+      umore: mood,
+      q1: pick('q1'), q5: pick('q5'), q2: pick('q2'),
+      q3: Number(range.value),
+      q4: document.getElementById('q4').value.trim() || null,
+      inviato: new Date().toString()
+    };
+    if (!row.q1 && !row.q5 && !row.q2 && !row.q4) { err.textContent = 'Rispondi almeno a una domanda.'; return; }
+    err.textContent = '';
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true; btn.textContent = 'Invio in corso';
+    try { await saveAnswers(row); document.getElementById('survey').classList.add('done'); }
+    catch (x) { btn.disabled = false; btn.textContent = 'Invia la segnalazione'; err.textContent = 'Non è partita. Controlla la connessione e riprova.'; }
+  });
+}
+</script>
+</body>
+</html>
